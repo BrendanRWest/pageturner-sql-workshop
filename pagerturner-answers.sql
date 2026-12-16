@@ -75,8 +75,23 @@ INNER JOIN customers AS c ON o.customer_id = c.customer_id;
 -- Question 18
 SELECT b.title, oi.quantity, oi.unit_price
 FROM order_items AS oi
-INNER JOIN books AS b ON oi.book_id = b.book_id
+INNER JOIN books AS b ON oi.book_id = b.book_id;
 
 -- Question 19
+SELECT CONCAT(a.first_name, ' ', a.last_name) AS name_author,
+       COUNT(b.book_id) AS book_count -- Not sure if repeating aliases is a bad idea, but sort of out of options here haha
+FROM authors AS a
+LEFT JOIN books AS b ON a.author_id = b.author_id
+GROUP BY a.author_id, a.first_name, a.last_name;
 
+-- Question 20
+SELECT CONCAT(c.first_name, ' ', c.last_name) AS customer_name, COUNT(o.order_id) AS order_count
+FROM customers AS c
+LEFT JOIN orders AS o ON c.customer_id = o.customer_id
+GROUP BY c.customer_id, c.first_name, c.last_name;
 
+-- Question 21
+SELECT b.title, ROUND(AVG(r.rating), 1) AS avg_rating
+FROM books AS b
+INNER JOIN reviews AS r ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title;
