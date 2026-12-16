@@ -27,5 +27,34 @@ SELECT * FROM books
 WHERE stock_quantity = 0;
 
 -- Question 8
+SELECT COUNT(*) AS book_total
+FROM books;
+
+-- Question 9
+SELECT ROUND(AVG(price), 2) AS avg_price
+FROM books;
+
+-- Question 10
+SELECT MIN(price) AS lowest_price, MAX(price) AS highest_price
+FROM books;
+
+-- Question 11
+SELECT genre_id, COUNT(*) AS book_count
+FROM books
+GROUP BY genre_id;
+
+-- Question 12
+SELECT genre_id, SUM(stock_quantity) AS stock_count
+FROM books
+GROUP BY genre_id;
+
+-- Question 13
+SELECT genre_id, COUNT(*) AS total_books
+FROM books GROUP BY genre_id
+HAVING COUNT(*) > 3;
+
+-- Question 14
+SELECT status, COUNT(*) AS total_orders
+FROM orders GROUP BY status;
 
 
