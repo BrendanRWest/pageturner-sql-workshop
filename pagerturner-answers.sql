@@ -57,4 +57,26 @@ HAVING COUNT(*) > 3;
 SELECT status, COUNT(*) AS total_orders
 FROM orders GROUP BY status;
 
+-- Question 15
+SELECT b.title, CONCAT(a.first_name, ' ', a.last_name) AS author_name
+FROM books AS b
+INNER JOIN authors AS a ON b.author_id = a.author_id;
+
+-- Question 16
+SELECT b.title, g.name AS genre_name
+FROM books AS b
+INNER JOIN genres AS g ON b.genre_id = g.genre_id;
+
+-- Question 17
+SELECT o.order_id, o.order_date, CONCAT(c.first_name, ' ', c.last_name) AS customer_name
+FROM orders AS o
+INNER JOIN customers AS c ON o.customer_id = c.customer_id;
+
+-- Question 18
+SELECT b.title, oi.quantity, oi.unit_price
+FROM order_items AS oi
+INNER JOIN books AS b ON oi.book_id = b.book_id
+
+-- Question 19
+
 
