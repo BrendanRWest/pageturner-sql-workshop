@@ -130,3 +130,22 @@ ORDER BY total_reviews DESC
 LIMIT 1;
 
 -- Question 26
+SELECT b.title, SUM(oi.quantity) as total_copies
+FROM books AS b
+INNER JOIN order_items AS oi ON b.book_id = oi.book_id
+GROUP BY b.book_id, b.title
+ORDER BY total_sold DESC
+LIMIT 1;
+
+-- Question 27
+SELECT g.name, SUM(oi.quantity * oi.unit_price) AS total_revenue
+FROM genres AS g
+INNER JOIN books AS b
+    ON g.genre_id = b.genre_id
+INNER JOIN order_items AS oi
+    ON b.book_id = oi.book_id
+GROUP BY g.genre_id, g.name
+ORDER BY total_revenue DESC;
+
+-- Question 28
+SELECT CONCAT(c.first_name, ' ', c.last_name) AS customer_name, SUM
