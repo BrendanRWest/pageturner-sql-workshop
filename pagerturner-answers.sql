@@ -95,3 +95,38 @@ SELECT b.title, ROUND(AVG(r.rating), 1) AS avg_rating
 FROM books AS b
 INNER JOIN reviews AS r ON b.book_id = r.book_id
 GROUP BY b.book_id, b.title;
+
+-- Question 22
+SELECT title, price
+FROM books
+WHERE price > (
+	SELECT AVG(price)
+    FROM books)
+ORDER BY price ASC;
+
+-- Question 23
+SELECT book_id, title
+FROM books
+WHERE book_id NOT IN (
+	SELECT book_id
+    FROM order_items
+    WHERE book_id IS NOT NULL
+);
+
+-- Question 24
+SELECT c.customer_id, CONCAT(c.first_name, ' ', c.last_name) AS customer_name
+FROM customers AS c
+LEFT JOIN orders AS o
+    ON c.customer_id = o.customer_id
+WHERE o.order_id IS NULL;
+
+-- Question 25
+SELECT b.book_id, b.title, SUM(r.review_id) AS total_reviews
+FROM books AS b
+INNER JOIN reviews AS r
+	ON b.book_id = r.book_id
+GROUP BY b.book_id, b.title
+ORDER BY total_reviews DESC
+LIMIT 1;
+
+-- Question 26
