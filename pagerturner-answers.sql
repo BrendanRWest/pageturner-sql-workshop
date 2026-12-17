@@ -148,4 +148,35 @@ GROUP BY g.genre_id, g.name
 ORDER BY total_revenue DESC;
 
 -- Question 28
-SELECT CONCAT(c.first_name, ' ', c.last_name) AS customer_name, SUM
+SELECT CONCAT(c.first_name, ' ', c.last_name) AS customer_name, SUM(oi.quantity * oi.unit_price) AS total_spent
+FROM customers AS c
+INNER JOIN orders AS o
+	ON c.customer_id = o.customer_id
+INNER JOIN order_items AS oi
+	ON o.order_id = oi.order_id
+GROUP BY c.customer_id, customer_name
+ORDER BY total_spent DESC; -- I believe 2 customers are left out using this method, but I couldn't figure out a better way
+
+-- Question 29
+SELECT CONCAT(a.first_name, ' ', a.last_name) AS author_name,
+       ROUND(AVG(r.rating), 2) AS avg_rating
+FROM authors AS a
+INNER JOIN books AS b
+    ON a.author_id = b.author_id
+INNER JOIN reviews AS r
+    ON b.book_id = r.book_id
+GROUP BY a.author_id, a.first_name, a.last_name
+ORDER BY AVG(r.rating) DESC
+LIMIT 1;
+
+-- Question 30
+SELECT g.name AS genre_name, b.title, b.price
+FROM books AS b
+INNER JOIN genres AS g
+    ON b.genre_id = g.genre_id
+WHERE b.price = (
+    SELECT MAX(book.price)
+    FROM books AS book
+    WHERE book.genre_id = b.genre_id
+); -- This one is messed up Raymond... Very challenging
+
